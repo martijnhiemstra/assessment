@@ -52,15 +52,10 @@ public class WordFrequencyAnalyzerImpl implements WordFrequencyAnalyzer {
 		// First get all the found words from the supplied text
 		Map<String, Integer> wordFrequenceMap = WordCountUtil.calculateWordfrequenciesInText(text);
 
-		// If the map is empty then skip the for loop. This is something that could be skipped and just goto the for loop since if the wordFrequenceMap is empty then 
-		// the for loop would skip any operations within the for loop anyway
-		if (!wordFrequenceMap.isEmpty()) {
-			for (Map.Entry<String, Integer> wordsEntrySet : wordFrequenceMap.entrySet()) {
-				String nextWord = wordsEntrySet.getKey();
-
-				if (nextWord.equalsIgnoreCase(word)) {
-					return wordsEntrySet.getValue();
-				}
+		// Loop over the entry set and go looking for the to find word. Once it is has been found immediately return the match count to stop looping over the rest of the words.
+		for (Map.Entry<String, Integer> wordsEntrySet : wordFrequenceMap.entrySet()) {
+			if (wordsEntrySet.getKey().equalsIgnoreCase(word)) {
+				return wordsEntrySet.getValue();
 			}
 		}
 
