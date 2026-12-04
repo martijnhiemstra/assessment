@@ -8,7 +8,7 @@ import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class WordFrequencyAnalyzerImplTest {
-	
+
 	// Since the WordFrequencyAnalyzerImpl has no properties, in other words stateless, create a single WordFrequencyAnalyzerImpl here. 
 	// During testing this saves time creating a new object.
 	private final WordFrequencyAnalyzer wordFrequencyAnalyzer = new WordFrequencyAnalyzerImpl();
@@ -18,7 +18,7 @@ public class WordFrequencyAnalyzerImplTest {
 	 */
 	@ParameterizedTest
 	@NullAndEmptySource
-	@ValueSource(strings = {" ", "   "})
+	@ValueSource(strings = {" ", "   ", "   1234   ", "  , ! @ # "})
 	public void test_calculateHighestFrequency_withNullText(String text) {
 		assertEquals(0, wordFrequencyAnalyzer.calculateHighestFrequency(text));
 	}
@@ -52,14 +52,14 @@ public class WordFrequencyAnalyzerImplTest {
 	 */
 	@ParameterizedTest
 	@NullAndEmptySource
-	@ValueSource(strings = {" ", "   "})
+	@ValueSource(strings = {" ", "   ", "   1234   ", "  , ! @ # "})
 	public void test_calculateWordfrequenciesInText_withNullAndEmptyAndBlankText(String text) {
 		assertEquals(0, wordFrequencyAnalyzer.calculateFrequencyForWord(text, "Word"));
 	}
 
 	@ParameterizedTest
 	@NullAndEmptySource
-	@ValueSource(strings = {" ", "   "})
+	@ValueSource(strings = {" ", "   ", "   3456   ", "  , ! @ # "})
 	public void test_calculateWordfrequenciesInText_withNullAndEmptyAndBlankWord(String word) {
 		assertEquals(0, wordFrequencyAnalyzer.calculateFrequencyForWord("Tetxt", word));
 	}
@@ -108,7 +108,7 @@ public class WordFrequencyAnalyzerImplTest {
 	 */
 	@ParameterizedTest
 	@NullAndEmptySource
-	@ValueSource(strings = {" ", "   "})
+	@ValueSource(strings = {" ", "   ", "   126789 4578 6.9   ", "  , ! @ # "})
 	public void test_calculateMostFrequentNWords_withNullAndEmptyAndBlankText(String text) {
 		assertEquals(0, wordFrequencyAnalyzer.calculateMostFrequentNWords(text, 10).size());
 	}
