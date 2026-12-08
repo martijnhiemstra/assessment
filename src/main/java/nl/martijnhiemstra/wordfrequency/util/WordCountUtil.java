@@ -4,23 +4,26 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * By putting this method in a utility class we use the DRY principal just in case if in the future more code needs to do a word count. I could have put this code in the 
- * WordFrequencyAnalyzerImpl class however the method calculateWordfrequenciesInText fits more in a utility class. 
+ * By putting this method in a utility class we use the DRY principal just in case if in the 
+ * future more code needs to do a word count. I could have put this code in the 
+ * WordFrequencyAnalyzerImpl class however the method calculateWordfrequenciesInText fits 
+ * more in a utility class. 
  */
 public class WordCountUtil {
 
 	/**
 	 * This returns a Map with the found word as key and the frequency of that word as its value
 	 *   
-	 * @param text The text to get a word frequency count from.
+	 * @param text The text to get the word frequency count from. If null or blank then an empty map is returned.
 	 *  
-	 * @return If text is null or empty a empty Map is returned and otherwise a Map is returned with the found word as key and the word count as value 
+	 * @return If text is null or blank a empty Map is returned and otherwise a Map is returned
+	 * with the found word as key and the word count as value 
 	 */
 	public static Map<String, Integer> calculateWordfrequenciesInText(String text) {
 		/* 
 		 * Always check if text is valid. If text is null or is empty then return an empty map. This ensures that we don't need to throw exceptions. 
 		 */
-		if (text == null || text.equals("")) {
+		if (text == null || text.isBlank()) {
 			return Map.of();
 		}
 
@@ -30,7 +33,7 @@ public class WordCountUtil {
 
 		// Use regexp to get the found words. This returns an array of found words. It is important to use the ^ character to indicate that everything else than a to z must be split 
 		String[] splitWords = text.split("[^a-zA-Z]+");
-		// Use a for loop to loop the found words.
+
 		for (int i = 0; i < splitWords.length; i++) {
 			// Get the next found word
 			String splitWord = splitWords[i].toLowerCase();

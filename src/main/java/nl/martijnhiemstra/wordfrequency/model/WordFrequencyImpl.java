@@ -1,8 +1,8 @@
 package nl.martijnhiemstra.wordfrequency.model;
 
 /**
- * WordFrequencyImpl contains the found word and how many times it occurs. I have chosen to make the class immutable since any 
- * WordFrequencyImpl object wont change after the initial value setting 
+ * WordFrequencyImpl contains the found word and how many times it occurs. This class is immutable
+ * since any WordFrequencyImpl object wont change after the initial value setting.
  */
 public class WordFrequencyImpl implements WordFrequency {
 
