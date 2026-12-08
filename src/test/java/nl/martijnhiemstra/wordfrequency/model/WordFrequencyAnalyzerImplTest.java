@@ -2,6 +2,8 @@ package nl.martijnhiemstra.wordfrequency.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
@@ -130,10 +132,63 @@ public class WordFrequencyAnalyzerImplTest {
 		assertEquals(3, wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).size());
 		assertEquals("this", wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(0).getWord());
 		assertEquals(3, wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(0).getFrequency());
-		assertEquals("test", wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(1).getWord());
+		assertEquals("i", wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(1).getWord());
 		assertEquals(2, wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(1).getFrequency());
-		assertEquals("i", wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(2).getWord());
+		assertEquals("test", wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(2).getWord());
 		assertEquals(2, wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 3).get(2).getFrequency());
 	}
 
+	/*
+	 * Checks the complete sort order: first by frequency (highest first), then words with the same frequency in alphabetical order.
+	 * The text contains 16 distinct words: "this" 3 times, "i" and "test" 2 times and 13 words once. n is larger than the number of
+	 * distinct words so all words are returned and every tie is visible in the result.
+	 */
+	@Test
+	public void test_calculateMostFrequentNWords_withSortingAndFrequencyTested() {
+		String testWord = "This is a very long test of words. I want to test this so I can count the word this.";
+
+		List<WordFrequency> result = wordFrequencyAnalyzer.calculateMostFrequentNWords(testWord, 100);
+
+		assertEquals(16, result.size());
+
+		// Frequency 3
+		assertEquals("this", result.get(0).getWord());
+		assertEquals(3, result.get(0).getFrequency());
+
+		// Frequency 2, sorted alphabetically
+		assertEquals("i", result.get(1).getWord());
+		assertEquals(2, result.get(1).getFrequency());
+		assertEquals("test", result.get(2).getWord());
+		assertEquals(2, result.get(2).getFrequency());
+
+		// Frequency 1, sorted alphabetically
+		assertEquals("a", result.get(3).getWord());
+		assertEquals(1, result.get(3).getFrequency());
+		assertEquals("can", result.get(4).getWord());
+		assertEquals(1, result.get(4).getFrequency());
+		assertEquals("count", result.get(5).getWord());
+		assertEquals(1, result.get(5).getFrequency());
+		assertEquals("is", result.get(6).getWord());
+		assertEquals(1, result.get(6).getFrequency());
+		assertEquals("long", result.get(7).getWord());
+		assertEquals(1, result.get(7).getFrequency());
+		assertEquals("of", result.get(8).getWord());
+		assertEquals(1, result.get(8).getFrequency());
+		assertEquals("so", result.get(9).getWord());
+		assertEquals(1, result.get(9).getFrequency());
+		assertEquals("the", result.get(10).getWord());
+		assertEquals(1, result.get(10).getFrequency());
+		assertEquals("to", result.get(11).getWord());
+		assertEquals(1, result.get(11).getFrequency());
+		assertEquals("very", result.get(12).getWord());
+		assertEquals(1, result.get(12).getFrequency());
+		assertEquals("want", result.get(13).getWord());
+		assertEquals(1, result.get(13).getFrequency());
+		assertEquals("word", result.get(14).getWord());
+		assertEquals(1, result.get(14).getFrequency());
+		assertEquals("words", result.get(15).getWord());
+		assertEquals(1, result.get(15).getFrequency());
+	}
+
+	
 }

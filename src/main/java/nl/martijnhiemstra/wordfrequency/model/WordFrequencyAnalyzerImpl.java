@@ -53,13 +53,11 @@ public class WordFrequencyAnalyzerImpl implements WordFrequencyAnalyzer {
 		Map<String, Integer> wordFrequenceMap = WordCountUtil.calculateWordfrequenciesInText(text);
 
 		// Loop over the entry set and go looking for the to find word. Once it is has been found immediately return the match count to stop looping over the rest of the words.
-		for (Map.Entry<String, Integer> wordsEntrySet : wordFrequenceMap.entrySet()) {
-			if (wordsEntrySet.getKey().equalsIgnoreCase(word)) {
-				return wordsEntrySet.getValue();
-			}
-		}
-
-		return 0;
+		return wordFrequenceMap.entrySet().stream()
+			.filter(entry -> entry.getKey().equalsIgnoreCase(word))
+			.map(Map.Entry::getValue)
+			.findFirst()
+			.orElse(0);
 	}
 
 	/**
@@ -79,8 +77,11 @@ public class WordFrequencyAnalyzerImpl implements WordFrequencyAnalyzer {
 		// First get all the found words from the supplied text
 		Map<String, Integer> wordFrequenceMap = WordCountUtil.calculateWordfrequenciesInText(text);
 
+		// Sort by the key which is the word count. Since it counts up reverse the order.
+		// After the stream has been sorted we then need to order each key 
 		return wordFrequenceMap.entrySet().stream()
-			.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+			.sorted(Map.Entry.<String, Integer>comparingByValue().reversed()
+				.thenComparing(Map.Entry.comparingByKey()))
 	    	.limit(n)
 	    	.<WordFrequency>map(entry -> new WordFrequencyImpl(entry.getKey(), entry.getValue()) )
 	    	.toList();
